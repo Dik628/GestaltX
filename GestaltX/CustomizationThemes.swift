@@ -71,7 +71,7 @@ enum WallpaperPackages {
                 guard var plist = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
                     throw CustomizationFailure("This pack contains no compatible wallpapers.")
                 }
-                plist[url.lastPathComponent == "Wallpaper.plist" ? "identifier" : "wallpaperRepresentingIdentifier"] = number
+                plist[url.lastPathComponent == "Wallpaper.plist" ? "identifier" : "wallpaperRepresentingIdentifier"] = String(number)
                 try PropertyListSerialization.data(fromPropertyList: plist, format: .binary, options: 0).write(to: url, options: .atomic)
             default: break
             }
